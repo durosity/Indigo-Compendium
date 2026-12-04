@@ -1,0 +1,633 @@
+<?xml version="1.0"?>
+<Devices>
+    <!-- Joke Device -->
+    <Device type="sensor" id="jokeDevice">
+        <Name>Joke Device</Name>
+        <ConfigUI>
+            <Field id="deviceLabel" type="label">
+                <Label>Configure your joke device settings below.</Label>
+            </Field>
+            
+            <Field id="autoRefreshInterval" type="textfield" defaultValue="0">
+                <Label>Auto-refresh Interval (minutes):</Label>
+                <Description>0 = disabled, minimum 5 minutes</Description>
+            </Field>
+        </ConfigUI>
+        
+        <States>
+            <State id="current_joke">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Joke</TriggerLabel>
+                <ControlPageLabel>Current Joke</ControlPageLabel>
+            </State>
+            <State id="previous_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Joke 1</TriggerLabel>
+                <ControlPageLabel>Previous 1</ControlPageLabel>
+            </State>
+            <State id="previous_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Joke 2</TriggerLabel>
+                <ControlPageLabel>Previous 2</ControlPageLabel>
+            </State>
+            <State id="previous_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Joke 3</TriggerLabel>
+                <ControlPageLabel>Previous 3</ControlPageLabel>
+            </State>
+            <State id="last_updated">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+    
+    <!-- Riddle Device -->
+    <Device type="sensor" id="riddleDevice">
+        <Name>Riddle Device</Name>
+        <ConfigUI>
+            <Field id="deviceLabel" type="label">
+                <Label>Configure your riddle device settings below.</Label>
+            </Field>
+            
+            <Field id="autoRefreshInterval" type="textfield" defaultValue="0">
+                <Label>Auto-refresh Interval (minutes):</Label>
+                <Description>0 = disabled, minimum 5 minutes</Description>
+            </Field>
+        </ConfigUI>
+        
+        <States>
+            <State id="current_content">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Riddle</TriggerLabel>
+                <ControlPageLabel>Current Riddle</ControlPageLabel>
+            </State>
+            <State id="current_answer">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Answer</TriggerLabel>
+                <ControlPageLabel>Current Answer</ControlPageLabel>
+            </State>
+            <State id="previous_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Riddle 1</TriggerLabel>
+                <ControlPageLabel>Previous 1</ControlPageLabel>
+            </State>
+            <State id="previous_answer_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Answer 1</TriggerLabel>
+                <ControlPageLabel>Previous Answer 1</ControlPageLabel>
+            </State>
+            <State id="previous_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Riddle 2</TriggerLabel>
+                <ControlPageLabel>Previous 2</ControlPageLabel>
+            </State>
+            <State id="previous_answer_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Answer 2</TriggerLabel>
+                <ControlPageLabel>Previous Answer 2</ControlPageLabel>
+            </State>
+            <State id="previous_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Riddle 3</TriggerLabel>
+                <ControlPageLabel>Previous 3</ControlPageLabel>
+            </State>
+            <State id="previous_answer_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Answer 3</TriggerLabel>
+                <ControlPageLabel>Previous Answer 3</ControlPageLabel>
+            </State>
+            <State id="last_updated">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+    
+    <!-- Quote Device -->
+    <Device type="sensor" id="quoteDevice">
+        <Name>Quote Device</Name>
+        <ConfigUI>
+            <Field id="deviceLabel" type="label">
+                <Label>Configure your quote device settings below.</Label>
+            </Field>
+            
+            <Field id="autoRefreshInterval" type="textfield" defaultValue="0">
+                <Label>Auto-refresh Interval (minutes):</Label>
+                <Description>0 = disabled, minimum 5 minutes</Description>
+            </Field>
+        </ConfigUI>
+        
+        <States>
+            <State id="current_content">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Quote</TriggerLabel>
+                <ControlPageLabel>Current Quote</ControlPageLabel>
+            </State>
+            <State id="previous_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Quote 1</TriggerLabel>
+                <ControlPageLabel>Previous 1</ControlPageLabel>
+            </State>
+            <State id="previous_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Quote 2</TriggerLabel>
+                <ControlPageLabel>Previous 2</ControlPageLabel>
+            </State>
+            <State id="previous_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Quote 3</TriggerLabel>
+                <ControlPageLabel>Previous 3</ControlPageLabel>
+            </State>
+            <State id="last_updated">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+    
+    <!-- Fact Device -->
+    <Device type="sensor" id="factDevice">
+        <Name>Fact Device</Name>
+        <ConfigUI>
+            <Field id="deviceLabel" type="label">
+                <Label>Configure your fact device settings below.</Label>
+            </Field>
+            
+            <Field id="autoRefreshInterval" type="textfield" defaultValue="0">
+                <Label>Auto-refresh Interval (minutes):</Label>
+                <Description>0 = disabled, minimum 5 minutes</Description>
+            </Field>
+        </ConfigUI>
+        
+        <States>
+            <State id="current_fact">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Fact</TriggerLabel>
+                <ControlPageLabel>Current Fact</ControlPageLabel>
+            </State>
+            <State id="previous_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Fact 1</TriggerLabel>
+                <ControlPageLabel>Previous 1</ControlPageLabel>
+            </State>
+            <State id="previous_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Fact 2</TriggerLabel>
+                <ControlPageLabel>Previous 2</ControlPageLabel>
+            </State>
+            <State id="previous_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Fact 3</TriggerLabel>
+                <ControlPageLabel>Previous 3</ControlPageLabel>
+            </State>
+            <State id="last_updated">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+    
+    <!-- Trivia Device -->
+    <Device type="sensor" id="triviaDevice">
+        <Name>Trivia Device</Name>
+        <ConfigUI>
+            <Field id="deviceLabel" type="label">
+                <Label>Configure your trivia device settings below.</Label>
+            </Field>
+            
+            <Field id="autoRefreshInterval" type="textfield" defaultValue="0">
+                <Label>Auto-refresh Interval (minutes):</Label>
+                <Description>0 = disabled, minimum 5 minutes</Description>
+            </Field>
+        </ConfigUI>
+        
+        <States>
+            <State id="current_content">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Trivia</TriggerLabel>
+                <ControlPageLabel>Current Trivia</ControlPageLabel>
+            </State>
+            <State id="current_answer">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Answer</TriggerLabel>
+                <ControlPageLabel>Current Answer</ControlPageLabel>
+            </State>
+            <State id="previous_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Trivia 1</TriggerLabel>
+                <ControlPageLabel>Previous 1</ControlPageLabel>
+            </State>
+            <State id="previous_answer_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Answer 1</TriggerLabel>
+                <ControlPageLabel>Previous Answer 1</ControlPageLabel>
+            </State>
+            <State id="previous_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Trivia 2</TriggerLabel>
+                <ControlPageLabel>Previous 2</ControlPageLabel>
+            </State>
+            <State id="previous_answer_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Answer 2</TriggerLabel>
+                <ControlPageLabel>Previous Answer 2</ControlPageLabel>
+            </State>
+            <State id="previous_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Trivia 3</TriggerLabel>
+                <ControlPageLabel>Previous 3</ControlPageLabel>
+            </State>
+            <State id="previous_answer_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Answer 3</TriggerLabel>
+                <ControlPageLabel>Previous Answer 3</ControlPageLabel>
+            </State>
+            <State id="last_updated">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+    <!-- On This Day Device -->
+    <Device type="sensor" id="historyDevice">
+        <Name>On This Day Device</Name>
+        <ConfigUI>
+            <Field id="deviceLabel" type="label">
+                <Label>Pulls historical events that occurred on today's calendar date.</Label>
+            </Field>
+
+            <Field id="autoRefreshInterval" type="textfield" defaultValue="0">
+                <Label>Auto-refresh Interval (minutes):</Label>
+                <Description>0 = disabled, minimum 5 minutes</Description>
+            </Field>
+        </ConfigUI>
+
+        <States>
+            <State id="current_content">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Event</TriggerLabel>
+                <ControlPageLabel>Current Event</ControlPageLabel>
+            </State>
+            <State id="previous_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Event 1</TriggerLabel>
+                <ControlPageLabel>Previous 1</ControlPageLabel>
+            </State>
+            <State id="previous_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Event 2</TriggerLabel>
+                <ControlPageLabel>Previous 2</ControlPageLabel>
+            </State>
+            <State id="previous_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Event 3</TriggerLabel>
+                <ControlPageLabel>Previous 3</ControlPageLabel>
+            </State>
+            <State id="last_updated">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+
+    <!-- Cocktail of the Day Device -->
+    <Device type="sensor" id="cocktailDevice">
+        <Name>Cocktail of the Day Device</Name>
+        <ConfigUI>
+            <Field id="deviceLabel" type="label">
+                <Label>Pulls a cocktail recipe. Name shown in the main state; full recipe in the answer state.</Label>
+            </Field>
+
+            <Field id="autoRefreshInterval" type="textfield" defaultValue="0">
+                <Label>Auto-refresh Interval (minutes):</Label>
+                <Description>0 = disabled, minimum 5 minutes</Description>
+            </Field>
+        </ConfigUI>
+
+        <States>
+            <State id="current_content">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Cocktail</TriggerLabel>
+                <ControlPageLabel>Current Cocktail</ControlPageLabel>
+            </State>
+            <State id="current_answer">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Recipe</TriggerLabel>
+                <ControlPageLabel>Current Recipe</ControlPageLabel>
+            </State>
+            <State id="previous_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Cocktail 1</TriggerLabel>
+                <ControlPageLabel>Previous 1</ControlPageLabel>
+            </State>
+            <State id="previous_answer_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Recipe 1</TriggerLabel>
+                <ControlPageLabel>Previous Recipe 1</ControlPageLabel>
+            </State>
+            <State id="previous_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Cocktail 2</TriggerLabel>
+                <ControlPageLabel>Previous 2</ControlPageLabel>
+            </State>
+            <State id="previous_answer_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Recipe 2</TriggerLabel>
+                <ControlPageLabel>Previous Recipe 2</ControlPageLabel>
+            </State>
+            <State id="previous_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Cocktail 3</TriggerLabel>
+                <ControlPageLabel>Previous 3</ControlPageLabel>
+            </State>
+            <State id="previous_answer_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Recipe 3</TriggerLabel>
+                <ControlPageLabel>Previous Recipe 3</ControlPageLabel>
+            </State>
+            <State id="last_updated">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+
+    <!-- Advice Device -->
+    <Device type="sensor" id="adviceDevice">
+        <Name>Advice Device</Name>
+        <ConfigUI>
+            <Field id="deviceLabel" type="label">
+                <Label>A random piece of life advice.</Label>
+            </Field>
+
+            <Field id="autoRefreshInterval" type="textfield" defaultValue="0">
+                <Label>Auto-refresh Interval (minutes):</Label>
+                <Description>0 = disabled, minimum 5 minutes</Description>
+            </Field>
+        </ConfigUI>
+
+        <States>
+            <State id="current_content">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Advice</TriggerLabel>
+                <ControlPageLabel>Current Advice</ControlPageLabel>
+            </State>
+            <State id="previous_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Advice 1</TriggerLabel>
+                <ControlPageLabel>Previous 1</ControlPageLabel>
+            </State>
+            <State id="previous_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Advice 2</TriggerLabel>
+                <ControlPageLabel>Previous 2</ControlPageLabel>
+            </State>
+            <State id="previous_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Advice 3</TriggerLabel>
+                <ControlPageLabel>Previous 3</ControlPageLabel>
+            </State>
+            <State id="last_updated">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+
+    <!-- Dad Joke Device -->
+    <Device type="sensor" id="dadJokeDevice">
+        <Name>Dad Joke Device</Name>
+        <ConfigUI>
+            <Field id="deviceLabel" type="label">
+                <Label>A random dad joke.</Label>
+            </Field>
+
+            <Field id="autoRefreshInterval" type="textfield" defaultValue="0">
+                <Label>Auto-refresh Interval (minutes):</Label>
+                <Description>0 = disabled, minimum 5 minutes</Description>
+            </Field>
+        </ConfigUI>
+
+        <States>
+            <State id="current_content">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Dad Joke</TriggerLabel>
+                <ControlPageLabel>Current Dad Joke</ControlPageLabel>
+            </State>
+            <State id="previous_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Dad Joke 1</TriggerLabel>
+                <ControlPageLabel>Previous 1</ControlPageLabel>
+            </State>
+            <State id="previous_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Dad Joke 2</TriggerLabel>
+                <ControlPageLabel>Previous 2</ControlPageLabel>
+            </State>
+            <State id="previous_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Dad Joke 3</TriggerLabel>
+                <ControlPageLabel>Previous 3</ControlPageLabel>
+            </State>
+            <State id="last_updated">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+
+    <!-- Word of the Day Device -->
+    <Device type="sensor" id="wordOfTheDayDevice">
+        <Name>Word of the Day Device</Name>
+        <ConfigUI>
+            <Field id="deviceLabel" type="label">
+                <Label>A random word and its dictionary definition, once a day.</Label>
+            </Field>
+
+            <Field id="dailyRefreshHour" type="menu" defaultValue="9">
+                <Label>Refresh daily at:</Label>
+                <List class="self" method="dailyHourList"/>
+            </Field>
+            <Field id="dailyHelp" type="label" fontSize="small" alignWithControl="true">
+                <Label>Once a day. 09:00 or later avoids getting yesterday's content from the US-based API.</Label>
+            </Field>
+        </ConfigUI>
+
+        <States>
+            <State id="current_content">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Word</TriggerLabel>
+                <ControlPageLabel>Current Word</ControlPageLabel>
+            </State>
+            <State id="current_answer">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Definition</TriggerLabel>
+                <ControlPageLabel>Current Definition</ControlPageLabel>
+            </State>
+            <State id="previous_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Word 1</TriggerLabel>
+                <ControlPageLabel>Previous 1</ControlPageLabel>
+            </State>
+            <State id="previous_answer_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Definition 1</TriggerLabel>
+                <ControlPageLabel>Previous Definition 1</ControlPageLabel>
+            </State>
+            <State id="previous_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Word 2</TriggerLabel>
+                <ControlPageLabel>Previous 2</ControlPageLabel>
+            </State>
+            <State id="previous_answer_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Definition 2</TriggerLabel>
+                <ControlPageLabel>Previous Definition 2</ControlPageLabel>
+            </State>
+            <State id="previous_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Word 3</TriggerLabel>
+                <ControlPageLabel>Previous 3</ControlPageLabel>
+            </State>
+            <State id="previous_answer_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Definition 3</TriggerLabel>
+                <ControlPageLabel>Previous Definition 3</ControlPageLabel>
+            </State>
+            <State id="last_updated">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+
+    <!-- Horoscope Device -->
+    <Device type="sensor" id="horoscopeDevice">
+        <Name>Horoscope Device</Name>
+        <ConfigUI>
+            <Field id="deviceLabel" type="label">
+                <Label>Today's horoscope for one zodiac sign.</Label>
+            </Field>
+
+            <Field id="zodiac" type="menu" defaultValue="aries">
+                <Label>Zodiac sign:</Label>
+                <List>
+                    <Option value="aries">Aries</Option>
+                    <Option value="taurus">Taurus</Option>
+                    <Option value="gemini">Gemini</Option>
+                    <Option value="cancer">Cancer</Option>
+                    <Option value="leo">Leo</Option>
+                    <Option value="virgo">Virgo</Option>
+                    <Option value="libra">Libra</Option>
+                    <Option value="scorpio">Scorpio</Option>
+                    <Option value="sagittarius">Sagittarius</Option>
+                    <Option value="capricorn">Capricorn</Option>
+                    <Option value="aquarius">Aquarius</Option>
+                    <Option value="pisces">Pisces</Option>
+                </List>
+            </Field>
+            <Field id="dailyRefreshHour" type="menu" defaultValue="9">
+                <Label>Refresh daily at:</Label>
+                <List class="self" method="dailyHourList"/>
+            </Field>
+            <Field id="dailyHelp" type="label" fontSize="small" alignWithControl="true">
+                <Label>Once a day. 09:00 or later avoids getting yesterday's content from the US-based API.</Label>
+            </Field>
+        </ConfigUI>
+
+        <States>
+            <State id="current_content">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Horoscope</TriggerLabel>
+                <ControlPageLabel>Current Horoscope</ControlPageLabel>
+            </State>
+            <State id="sign">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Sign</TriggerLabel>
+                <ControlPageLabel>Sign</ControlPageLabel>
+            </State>
+            <State id="horoscope_date">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Horoscope Date</TriggerLabel>
+                <ControlPageLabel>Horoscope Date</ControlPageLabel>
+            </State>
+            <State id="previous_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Horoscope 1</TriggerLabel>
+                <ControlPageLabel>Previous 1</ControlPageLabel>
+            </State>
+            <State id="previous_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Horoscope 2</TriggerLabel>
+                <ControlPageLabel>Previous 2</ControlPageLabel>
+            </State>
+            <State id="previous_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Horoscope 3</TriggerLabel>
+                <ControlPageLabel>Previous 3</ControlPageLabel>
+            </State>
+            <State id="last_updated">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+
+    <!-- Day in History Device -->
+    <Device type="sensor" id="dayInHistoryDevice">
+        <Name>Day in History Device</Name>
+        <ConfigUI>
+            <Field id="deviceLabel" type="label">
+                <Label>A notable event that happened on today's date, once a day.</Label>
+            </Field>
+
+            <Field id="dailyRefreshHour" type="menu" defaultValue="9">
+                <Label>Refresh daily at:</Label>
+                <List class="self" method="dailyHourList"/>
+            </Field>
+            <Field id="dailyHelp" type="label" fontSize="small" alignWithControl="true">
+                <Label>Once a day. 09:00 or later avoids getting yesterday's content from the US-based API.</Label>
+            </Field>
+        </ConfigUI>
+
+        <States>
+            <State id="current_content">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Event</TriggerLabel>
+                <ControlPageLabel>Current Event</ControlPageLabel>
+            </State>
+            <State id="previous_1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Event 1</TriggerLabel>
+                <ControlPageLabel>Previous 1</ControlPageLabel>
+            </State>
+            <State id="previous_2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Event 2</TriggerLabel>
+                <ControlPageLabel>Previous 2</ControlPageLabel>
+            </State>
+            <State id="previous_3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Previous Event 3</TriggerLabel>
+                <ControlPageLabel>Previous 3</ControlPageLabel>
+            </State>
+            <State id="last_updated">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+</Devices>

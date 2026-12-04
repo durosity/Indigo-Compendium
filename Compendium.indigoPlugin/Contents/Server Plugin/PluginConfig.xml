@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<PluginConfig>
+
+    <!-- ============ API CREDENTIALS ============ -->
+    <Field id="configLabel" type="label" fontSize="regular" alignWithControl="true">
+        <Label>Enter your API Ninjas API key below. Get a free key at: https://api-ninjas.com/</Label>
+    </Field>
+
+    <Field id="apiKey" type="textfield">
+        <Label>API Ninjas API Key:</Label>
+    </Field>
+
+    <Field id="spacer1" type="label">
+        <Label> </Label>
+    </Field>
+
+    <!-- ============ MONTHLY BUDGET ============ -->
+    <Field id="budgetHeader" type="label" fontSize="regular" alignWithControl="true">
+        <Label>Monthly API call budget</Label>
+    </Field>
+
+    <Field id="budgetHelp" type="label" fontSize="small" alignWithControl="true">
+        <Label>Set your monthly call cap, then click "Distribute Calls" to spread it evenly across all devices.</Label>
+    </Field>
+
+    <Field id="maxApiCalls" type="textfield" defaultValue="3000">
+        <Label>Max API calls per month:</Label>
+    </Field>
+
+    <Field id="bufferPct" type="textfield" defaultValue="10">
+        <Label>Safety buffer (%):</Label>
+    </Field>
+
+    <Field id="resetDay" type="menu" defaultValue="1">
+        <Label>Allowance resets on:</Label>
+        <List class="self" method="resetDayList"/>
+    </Field>
+
+    <Field id="resetHour" type="menu" defaultValue="0">
+        <Label>At:</Label>
+        <List class="self" method="resetHourList"/>
+    </Field>
+
+    <Field id="resetTimezone" type="menu" defaultValue="UTC">
+        <Label>Time zone:</Label>
+        <List class="self" method="resetTimezoneList"/>
+    </Field>
+
+    <Field id="resetDayHelp" type="label" fontSize="small" alignWithControl="true">
+        <Label>When your API Ninjas allowance renews. Changing these keeps the current count.</Label>
+    </Field>
+
+    <Field id="distributeButton" type="button">
+        <Label>Apply the budget across all configured devices:</Label>
+        <Title>Distribute Calls</Title>
+        <CallbackMethod>distributeApiCalls</CallbackMethod>
+    </Field>
+
+    <Field id="spacer2" type="label">
+        <Label> </Label>
+    </Field>
+
+    <!-- ============ USAGE READOUT ============ -->
+    <Field id="usageHeader" type="label" fontSize="regular" alignWithControl="true">
+        <Label>Current usage</Label>
+    </Field>
+
+    <Field id="usageDisplay" type="textfield" readonly="true" defaultValue="(opens with live data)">
+        <Label>Status:</Label>
+    </Field>
+
+    <Field id="usageBreakdown" type="textfield" readonly="true" defaultValue="">
+        <Label>Calls by source:</Label>
+    </Field>
+
+    <Field id="refreshUsageButton" type="button">
+        <Label>Recompute the usage display:</Label>
+        <Title>Refresh</Title>
+        <CallbackMethod>refreshUsageDisplay</CallbackMethod>
+    </Field>
+
+    <Field id="setUsedCount" type="textfield" defaultValue="">
+        <Label>Calls already used:</Label>
+    </Field>
+
+    <Field id="setUsageButton" type="button">
+        <Label>Set the counter to the value above (e.g. from your dashboard):</Label>
+        <Title>Set Counter</Title>
+        <CallbackMethod>setUsageCounter</CallbackMethod>
+    </Field>
+
+    <Field id="resetUsageButton" type="button">
+        <Label>Reset the local call counter to zero:</Label>
+        <Title>Reset Counter</Title>
+        <CallbackMethod>resetUsageCounter</CallbackMethod>
+    </Field>
+
+    <Field id="spacer3" type="label">
+        <Label> </Label>
+    </Field>
+
+    <Field id="statusRequestFetches" type="checkbox" defaultValue="true">
+        <Label>Send Status Request fetches new content:</Label>
+        <Description>Untick if something else is sending status requests to all devices</Description>
+    </Field>
+
+    <Field id="spacer4" type="label">
+        <Label> </Label>
+    </Field>
+
+    <!-- ============ DEBUG ============ -->
+    <Field id="debugLabel" type="label" fontSize="small" alignWithControl="true">
+        <Label>Enable debug logging for troubleshooting:</Label>
+    </Field>
+
+    <Field id="debugLogging" type="checkbox" defaultValue="false">
+        <Label>Enable Debug Logging:</Label>
+    </Field>
+
+</PluginConfig>

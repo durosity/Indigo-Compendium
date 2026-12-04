@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<Actions>
+    <!-- Refresh Action -->
+    <Action id="refreshContent" deviceFilter="self">
+        <Name>Refresh Content</Name>
+        <CallbackMethod>actionRefreshContent</CallbackMethod>
+    </Action>
+
+    <!-- Cycle Back Action -->
+    <Action id="cycleBack" deviceFilter="self">
+        <Name>Cycle Back Through History</Name>
+        <CallbackMethod>actionCycleBack</CallbackMethod>
+    </Action>
+</Actions>
