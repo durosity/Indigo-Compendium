@@ -69,4 +69,4 @@ Word of the Day, Horoscope and Day in History refresh once a day at a time you c
 
 ## Version
 
-1.2.13 — Author: Durosity
+1.2.14 — Author: Durosity

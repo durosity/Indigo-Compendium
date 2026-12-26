@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.14 — 2026-12-26
+
+### Fixed
+- **Pacing message logged dozens of times a day:** when usage sat right on the monthly pace, every pause and resume was logged, with rounded figures that looked contradictory ("919 used, ~919 expected"). It now logs one plain-English line per day with exact figures; individual pauses and resumes go to the debug log.
+
+### Changed
+- **Distribute Calls allows for retries:** it now uses this period's real calls-per-refresh (retries included, capped at 2) once there are at least 50 calls of data, so the intervals it sets fit the budget without the pacer having to trim them.
+
 ## 1.2.13 — 2026-12-04
 
 ### Added

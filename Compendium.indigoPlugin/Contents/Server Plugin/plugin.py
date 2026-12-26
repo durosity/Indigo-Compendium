@@ -375,12 +375,19 @@ class Plugin(indigo.PluginBase):
         allowed  = usable * fraction + grace
         if used >= allowed:
             if not self._pace_paused:
-                self.log(f"Usage ahead of pace ({used} used, ~{allowed:.0f} expected by now); "
-                         f"holding auto-refreshes until it catches up")
                 self._pace_paused = True
+                msg = (f"Pacing auto-refreshes to stay within budget: {used} calls used, "
+                       f"{allowed:.1f} allowed by now")
+                today = datetime.now().date()
+                if getattr(self, "_pace_logged_on", None) != today:
+                    self._pace_logged_on = today
+                    self.log(msg + ". Refreshes will run a little less often than set "
+                             "(shown once a day).")
+                else:
+                    self.log(msg, level="DEBUG")
             return False
         if self._pace_paused:
-            self.log("Usage back on pace; auto-refresh resumed")
+            self.log("Pacing: auto-refresh resumed", level="DEBUG")
             self._pace_paused = False
         return True
 
@@ -1138,8 +1145,19 @@ class Plugin(indigo.PluginBase):
             values_dict["usageDisplay"] = f"⚠ {msg}"
             return values_dict
 
+        # Retries mean a refresh can cost more than one call. Use this
+        # period's real ratio once there's enough data (capped at 2, the
+        # most a refresh can make).
+        with self._usage_lock:
+            total   = int(self._usage.get("count", 0))
+            retries = int(self._usage.get("sources", {}).get(SRC_RETRY, 0))
+        first_calls = total - retries
+        factor = 1.0
+        if first_calls >= 50:
+            factor = max(1.0, min(2.0, total / first_calls))
+
         # Required per-device interval in minutes to stay under the usable cap
-        interval = int(math.ceil(minutes_per_period * n / usable))
+        interval = int(math.ceil(minutes_per_period * n * factor / usable))
         clamped  = False
         if interval < MIN_REFRESH_MINS:
             interval = MIN_REFRESH_MINS
@@ -1157,11 +1175,13 @@ class Plugin(indigo.PluginBase):
                 self.log(f"Could not update {dev.name}: {e}", level="ERROR")
 
         # Summary
-        projected = (minutes_per_period / interval) * n
+        projected = (minutes_per_period / interval) * n * factor
         summary = (
             f"Distributed budget across {applied} enabled device(s): "
             f"every {interval} min/device → ~{projected:.0f} calls/month "
-            f"(budget {usable:.0f}, buffer {buffer_pct:.0f}%)"
+            f"(budget {usable:.0f}, buffer {buffer_pct:.0f}%"
+            + (f", allowing {factor:.2f} calls per refresh for retries" if factor > 1.0 else "")
+            + ")"
         )
         if daily:
             summary += f"; {reserved} reserved for {len(daily)} daily device(s)"
